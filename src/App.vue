@@ -5,6 +5,7 @@ const msg = 'Hello World'
 <template>
   <div>{{ msg }}</div>
   <div>hello vue</div>
+  <el-button type="primary">Primary Button</el-button>
 </template>
 
 <style scoped></style>
