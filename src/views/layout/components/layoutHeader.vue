@@ -1,4 +1,14 @@
-<script setup></script>
+<script setup>
+import { getCategoryList } from '@/apis/layout'
+import { ref, onMounted } from 'vue'
+
+const categoryList = ref([])
+
+onMounted(async () => {
+  const res = await getCategoryList()
+  categoryList.value = res.result
+})
+</script>
 
 <template>
   <header class="app-header">
@@ -10,9 +20,9 @@
         <li class="home">
           <RouterLink to="/">首页</RouterLink>
         </li>
-        <li><RouterLink to="/">居家</RouterLink></li>
-        <li><RouterLink to="/">美食</RouterLink></li>
-        <li><RouterLink to="/">服饰</RouterLink></li>
+        <li v-for="item in categoryList" :key="item.id">
+          <RouterLink to="/">{{ item.name }}</RouterLink>
+        </li>
       </ul>
       <div class="search">
         <i class="iconfont icon-search"></i>
