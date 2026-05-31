@@ -1,8 +1,14 @@
-<script setup></script>
+<script setup>
+import LayoutHeader from './components/layoutHeader.vue'
+import LayoutNav from './components/layoutNav.vue'
+import LayoutFooter from './components/layoutFooter.vue'
+</script>
 
 <template>
-  <div>我是首页</div>
+  <layout-header></layout-header>
+  <layout-nav></layout-nav>
   <router-view></router-view>
+  <layout-footer></layout-footer>
 </template>
 
-<style scoped></style>
+<style lang="scss" scoped></style>

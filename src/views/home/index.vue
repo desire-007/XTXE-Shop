@@ -1,7 +1,7 @@
 <script setup></script>
 
 <template>
-  <div>我是首页</div>
+  <div>我是主页面</div>
 </template>
 
 <style scoped></style>
