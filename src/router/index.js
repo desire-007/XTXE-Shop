@@ -2,7 +2,18 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [],
+  routes: [
+    { path: '/login', component: () => import('@/views/login/index.vue') },
+    {
+      path: '/',
+      component: () => import('@/views/layout/index.vue'),
+      children: [
+        { path: '', component: () => import('@/views/home/index.vue') },
+        { path: '/category', component: () => import('@/views/category/index.vue') },
+      ],
+    },
+  ],
+  // 其他路由...
 })
 
 export default router

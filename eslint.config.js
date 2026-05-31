@@ -22,6 +22,8 @@ export default defineConfig([
     rules: {
       'vue/no-multiple-template-root': 'off',
       'vue/valid-template-root': 'off',
+      // 关键：关闭“模板必须多单词”的校验
+      'vue/multi-word-component-names': 'off',
     },
   },
 ])
