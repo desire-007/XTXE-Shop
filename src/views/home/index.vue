@@ -7,17 +7,14 @@ import HomeProduct from './components/homeProduct.vue'
 </script>
 
 <template>
-  <HomeCategory></HomeCategory>
-  <HomeBanner></HomeBanner>
-  <HomeHot></HomeHot>
-  <HomeNew></HomeNew>
-  <HomeProduct></HomeProduct>
+  <div class="container">
+    <HomeCategory />
+    <HomeBanner />
+  </div>
+  <HomeHot />
+  <HomeNew />
+  <HomeProduct />
   <div class="home">我是主页面</div>
 </template>
 
-<style scoped>
-.home {
-  height: 100vh;
-  background-color: #f5f5f5;
-}
-</style>
+<style scoped></style>
