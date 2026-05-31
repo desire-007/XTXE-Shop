@@ -11,8 +11,8 @@ import HomeProduct from './components/homeProduct.vue'
     <HomeCategory />
     <HomeBanner />
   </div>
-  <HomeHot />
   <HomeNew />
+  <HomeHot />
   <HomeProduct />
   <div class="home">我是主页面</div>
 </template>
