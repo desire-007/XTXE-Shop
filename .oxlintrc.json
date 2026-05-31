@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "unicorn", "oxc", "vue"],
+  "env": {
+    "browser": true
+  },
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    // 关键：关闭“模板必须单根”的校验
+    "vue/no-multiple-template-root": "off",
+    "vue/valid-template-root": "off"
+  }
+}
