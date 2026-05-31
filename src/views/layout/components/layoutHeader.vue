@@ -1,13 +1,7 @@
 <script setup>
-import { getCategoryList } from '@/apis/layout'
-import { ref, onMounted } from 'vue'
+import { useCategoryStore } from '@/stores/category'
 
-const categoryList = ref([])
-
-onMounted(async () => {
-  const res = await getCategoryList()
-  categoryList.value = res.result
-})
+const categoryStore = useCategoryStore()
 </script>
 
 <template>
@@ -20,7 +14,7 @@ onMounted(async () => {
         <li class="home">
           <RouterLink to="/">首页</RouterLink>
         </li>
-        <li v-for="item in categoryList" :key="item.id">
+        <li v-for="item in categoryStore.categoryList" :key="item.id">
           <RouterLink to="/">{{ item.name }}</RouterLink>
         </li>
       </ul>
