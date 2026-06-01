@@ -6,3 +6,5 @@ export const getBanner = () => http.get('/home/banner')
 export const getNew = () => http.get('/home/new')
 // 获取热门推荐
 export const getHot = () => http.get('/home/hot')
+// 获取热门品牌
+export const getBrand = () => http.get('/home/goods')
