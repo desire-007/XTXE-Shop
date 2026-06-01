@@ -1,13 +1,15 @@
 <script setup>
 import { getCategory } from '@/apis/category'
-import { ref, watch } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { getBanner } from '@/apis/home'
+
 const route = useRoute()
 const categoryList = ref({})
 const getCategoryDate = async () => {
   const res = await getCategory(route.params.id)
   categoryList.value = res.result
-  console.log(categoryList.value)
+  // console.log(categoryList.value)
 }
 // onMounted(() => getCategoryDate())
 watch(
@@ -17,6 +19,14 @@ watch(
   },
   { immediate: true },
 )
+
+const bannerList = ref([])
+const getBannerList = async () => {
+  const res = await getBanner({ distributionSite: '2' })
+  bannerList.value = res.result
+  // console.log(res)
+}
+onMounted(() => getBannerList())
 </script>
 
 <template>
@@ -30,6 +40,13 @@ watch(
         </el-breadcrumb>
       </div>
     </div>
+  </div>
+  <div class="home-banner">
+    <el-carousel height="500px">
+      <el-carousel-item v-for="item in bannerList" :key="item.id">
+        <img :src="item.imgUrl" alt="" />
+      </el-carousel-item>
+    </el-carousel>
   </div>
 </template>
 
@@ -108,6 +125,17 @@ watch(
 
   .bread-container {
     padding: 25px 0;
+  }
+}
+
+.home-banner {
+  width: 1240px;
+  height: 500px;
+  margin: 0 auto;
+
+  img {
+    width: 100%;
+    height: 500px;
   }
 }
 </style>
