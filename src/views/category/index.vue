@@ -1,33 +1,12 @@
 <script setup>
-import { getCategory } from '@/apis/category'
-import { ref, onMounted, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import { getBanner } from '@/apis/home'
 import GoodsItem from '@/views/home/components/goodsItem.vue'
+import { useCategory } from '@/views/category/composables/useCategory'
+import { useBanner } from '@/views/category/composables/useBanner'
 
-const route = useRoute()
-const categoryList = ref({})
-const getCategoryDate = async () => {
-  const res = await getCategory(route.params.id)
-  categoryList.value = res.result
-  // console.log(categoryList.value)
-}
-// onMounted(() => getCategoryDate())
-watch(
-  () => route.params.id,
-  () => {
-    getCategoryDate()
-  },
-  { immediate: true },
-)
-
-const bannerList = ref([])
-const getBannerList = async () => {
-  const res = await getBanner({ distributionSite: '2' })
-  bannerList.value = res.result
-  // console.log(res)
-}
-onMounted(() => getBannerList())
+// 获取分类数据
+const { categoryList } = useCategory()
+// 获取轮播图数据
+const { bannerList } = useBanner()
 </script>
 
 <template>
