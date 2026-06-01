@@ -14,7 +14,6 @@ import HomeProduct from './components/homeProduct.vue'
   <HomeNew />
   <HomeHot />
   <HomeProduct />
-  <div class="home">我是主页面</div>
 </template>
 
 <style scoped></style>

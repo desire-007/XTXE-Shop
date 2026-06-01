@@ -9,7 +9,7 @@ const router = createRouter({
       component: () => import('@/views/layout/index.vue'),
       children: [
         { path: '', component: () => import('@/views/home/index.vue') },
-        { path: '/category', component: () => import('@/views/category/index.vue') },
+        { path: '/category/:id?', component: () => import('@/views/category/index.vue') },
       ],
     },
   ],
