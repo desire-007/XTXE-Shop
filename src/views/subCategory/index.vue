@@ -30,6 +30,31 @@ onMounted(() => {
   getSubCategoryNav()
   getGoodsList()
 })
+
+const tabChange = () => {
+  goodsData.value.page = 1
+  goodsList.value = []
+  getGoodsList()
+}
+
+// 实现上拉加载更多-无限加载
+const disabled = ref(false)
+const loadMore = async () => {
+  if (disabled.value) return
+
+  disabled.value = true
+  goodsData.value.page++
+  const res = await getGoods(goodsData.value)
+
+  goodsList.value.push(...res.result.items)
+
+  // 没有更多数据了
+  if (res.result.items.length === 0) {
+    disabled.value = true
+  } else {
+    disabled.value = false
+  }
+}
 </script>
 
 <template>
@@ -45,15 +70,16 @@ onMounted(() => {
       </el-breadcrumb>
     </div>
     <div class="sub-container">
-      <el-tabs>
+      <el-tabs v-model="goodsData.sortField" @tab-change="tabChange">
         <el-tab-pane label="最新商品" name="publishTime"></el-tab-pane>
         <el-tab-pane label="最高人气" name="orderNum"></el-tab-pane>
         <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
       </el-tabs>
-      <div class="body">
-        <!-- 商品列表-->
-        <GoodsItem v-for="good in goodsList" :goods="good" :key="good.id" />
-      </div>
+      <el-scrollbar height="calc(100vh - 260px)" @end-reached="loadMore">
+        <div class="body">
+          <GoodsItem v-for="good in goodsList" :goods="good" :key="good.id" />
+        </div>
+      </el-scrollbar>
     </div>
   </div>
 </template>
