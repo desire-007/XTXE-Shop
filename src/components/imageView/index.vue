@@ -1,31 +1,45 @@
 <script setup>
 import { ref, watch } from 'vue'
 
+defineProps({
+  imageList: {
+    type: Array,
+    default: () => [],
+  },
+})
+
 // 图片列表
-const imageList = [
-  'https://yanxuan-item.nosdn.127.net/d917c92e663c5ed0bb577c7ded73e4ec.png',
-  'https://yanxuan-item.nosdn.127.net/e801b9572f0b0c02a52952b01adab967.jpg',
-  'https://yanxuan-item.nosdn.127.net/b52c447ad472d51adbdde1a83f550ac2.jpg',
-  'https://yanxuan-item.nosdn.127.net/f93243224dc37674dfca5874fe089c60.jpg',
-  'https://yanxuan-item.nosdn.127.net/f881cfe7de9a576aaeea6ee0d1d24823.jpg',
-]
+// const imageList = [
+//   'https://yanxuan-item.nosdn.127.net/d917c92e663c5ed0bb577c7ded73e4ec.png',
+//   'https://yanxuan-item.nosdn.127.net/e801b9572f0b0c02a52952b01adab967.jpg',
+//   'https://yanxuan-item.nosdn.127.net/b52c447ad472d51adbdde1a83f550ac2.jpg',
+//   'https://yanxuan-item.nosdn.127.net/f93243224dc37674dfca5874fe089c60.jpg',
+//   'https://yanxuan-item.nosdn.127.net/f881cfe7de9a576aaeea6ee0d1d24823.jpg',
+// ]
 const activeIndex = ref(0)
 const getMenuIndex = (i) => {
   activeIndex.value = i
 }
 // 放大镜
 import { useMouseInElement } from '@vueuse/core'
+// 蒙版小模块
 const left = ref(0)
 const top = ref(0)
+// 放大镜大图
+const leftPosition = ref(0)
+const topPosition = ref(0)
 const target = ref(null)
-const { elementX, elementY } = useMouseInElement(target)
-//蒙版小模块跟随鼠标移动
+const { elementX, elementY, isOutside } = useMouseInElement(target)
+//监听鼠标移动事件
 watch(
-  () => [elementX.value, elementY.value],
+  () => [elementX.value, elementY.value, isOutside.value],
   () => {
+    if (isOutside.value) return
     const [x, y] = [elementX.value, elementY.value]
     left.value = x < 100 ? 0 : x > 300 ? 200 : x - 100
     top.value = y < 100 ? 0 : y > 300 ? 200 : y - 100
+    leftPosition.value = -left.value * 2
+    topPosition.value = -top.value * 2
   },
 )
 </script>
@@ -36,7 +50,7 @@ watch(
     <div class="middle" ref="target">
       <img :src="imageList[activeIndex]" alt="" />
       <!-- 蒙层小滑块 -->
-      <div class="layer" :style="{ left: `${left}px`, top: `${top}px` }"></div>
+      <div class="layer" v-show="!isOutside" :style="{ left: `${left}px`, top: `${top}px` }"></div>
     </div>
     <!-- 小图列表 -->
     <ul class="small">
@@ -49,12 +63,12 @@ watch(
       class="large"
       :style="[
         {
-          backgroundImage: `url(${imageList[0]})`,
-          backgroundPositionX: `0px`,
-          backgroundPositionY: `0px`,
+          backgroundImage: `url(${imageList[activeIndex]})`,
+          backgroundPositionX: `${leftPosition}px`,
+          backgroundPositionY: `${topPosition}px`,
         },
       ]"
-      v-show="false"
+      v-show="!isOutside"
     ></div>
   </div>
 </template>
