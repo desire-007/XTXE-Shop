@@ -14,6 +14,7 @@ const router = createRouter({
       ],
     },
   ],
+  scrollBehavior: () => ({ top: 0, behavior: 'smooth' }),
   // 其他路由...
 })
 
