@@ -4,6 +4,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import detailHot from './components/detailHot.vue'
 import imageView from '@/components/imageView/index.vue'
+import XtxSku from '@/components/XtxSku/index.vue'
 
 const detailList = ref({})
 const getDetailList = async () => {
@@ -14,6 +15,10 @@ const getDetailList = async () => {
 onMounted(() => {
   getDetailList()
 })
+
+const changeSku = (skuId) => {
+  console.log(skuId)
+}
 </script>
 
 <template>
@@ -58,7 +63,11 @@ onMounted(() => {
                 </li>
                 <li>
                   <p>品牌信息</p>
-                  <p>{{ detailList.brand.name }}</p>
+                  <p>
+                    {{
+                      detailList.brand && detailList.brand.name ? detailList.brand.name : '大迫杰'
+                    }}
+                  </p>
                   <p><i class="iconfont icon-dynamic-filling"></i>品牌主页</p>
                 </li>
               </ul>
@@ -87,7 +96,7 @@ onMounted(() => {
                 </dl>
               </div>
               <!-- sku组件 -->
-
+              <XtxSku :goods="detailList" @change="changeSku" />
               <!-- 数据组件 -->
 
               <!-- 按钮组件 -->
