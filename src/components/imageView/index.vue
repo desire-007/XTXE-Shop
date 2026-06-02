@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 
 // 图片列表
 const imageList = [
@@ -13,6 +13,21 @@ const activeIndex = ref(0)
 const getMenuIndex = (i) => {
   activeIndex.value = i
 }
+// 放大镜
+import { useMouseInElement } from '@vueuse/core'
+const left = ref(0)
+const top = ref(0)
+const target = ref(null)
+const { elementX, elementY } = useMouseInElement(target)
+//蒙版小模块跟随鼠标移动
+watch(
+  () => [elementX.value, elementY.value],
+  () => {
+    const [x, y] = [elementX.value, elementY.value]
+    left.value = x < 100 ? 0 : x > 300 ? 200 : x - 100
+    top.value = y < 100 ? 0 : y > 300 ? 200 : y - 100
+  },
+)
 </script>
 
 <template>
@@ -21,7 +36,7 @@ const getMenuIndex = (i) => {
     <div class="middle" ref="target">
       <img :src="imageList[activeIndex]" alt="" />
       <!-- 蒙层小滑块 -->
-      <div class="layer" :style="{ left: `0px`, top: `0px` }"></div>
+      <div class="layer" :style="{ left: `${left}px`, top: `${top}px` }"></div>
     </div>
     <!-- 小图列表 -->
     <ul class="small">
