@@ -28,6 +28,7 @@ const addCart = () => {
     id: detailList.value.id,
     name: detailList.value.name,
     picture: detailList.value.mainPictures[0],
+    price: detailList.value.price,
     count: count.value,
     skuId: skuObj.value.skuId,
     attrsText: skuObj.value.specsText,
