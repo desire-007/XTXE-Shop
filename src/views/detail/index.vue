@@ -30,7 +30,7 @@ const addCart = () => {
     picture: detailList.value.mainPictures[0],
     count: count.value,
     skuId: skuObj.value.skuId,
-    attrsText: skuObj.value.attrsText,
+    attrsText: skuObj.value.specsText,
     selected: true,
   })
 }

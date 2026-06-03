@@ -13,9 +13,14 @@ export const useCartStore = defineStore(
         cartList.value.push(cart)
       }
     }
+    const delCart = (id) => {
+      const index = cartList.value.findIndex((item) => item.skuId === id)
+      cartList.value.splice(index, 1)
+    }
     return {
       cartList,
       addCart,
+      delCart,
     }
   },
   {
