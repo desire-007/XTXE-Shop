@@ -3,6 +3,8 @@ import { getDetail } from '@/apis/detail'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import detailHot from './components/detailHot.vue'
+import { useCartStore } from '@/stores/cart'
+const cartStore = useCartStore()
 
 const detailList = ref({})
 const getDetailList = async () => {
@@ -14,8 +16,23 @@ onMounted(() => {
   getDetailList()
 })
 
-const changeSku = (skuId) => {
-  console.log(skuId)
+const skuObj = ref({})
+const changeSku = (sku) => {
+  console.log(sku)
+  skuObj.value = sku
+}
+
+const count = ref(1)
+const addCart = () => {
+  cartStore.addCart({
+    id: detailList.value.id,
+    name: detailList.value.name,
+    picture: detailList.value.mainPictures[0],
+    count: count.value,
+    skuId: skuObj.value.skuId,
+    attrsText: skuObj.value.attrsText,
+    selected: true,
+  })
 }
 </script>
 
@@ -96,10 +113,10 @@ const changeSku = (skuId) => {
               <!-- sku组件 -->
               <XtxSku :goods="detailList" @change="changeSku" />
               <!-- 数据组件 -->
-
+              <el-input-number v-model="count" />
               <!-- 按钮组件 -->
               <div>
-                <el-button size="large" class="btn"> 加入购物车 </el-button>
+                <el-button size="large" class="btn" @click="addCart"> 加入购物车 </el-button>
               </div>
             </div>
           </div>
