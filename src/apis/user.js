@@ -1,3 +1,3 @@
 import request from '@/utils/http'
 
-export const login = (data) => request.post('/login', data)
+export const login = ({ account, password }) => request.post('/login', { account, password })

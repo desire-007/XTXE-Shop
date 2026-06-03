@@ -1,11 +1,12 @@
 <script setup>
 import { ref } from 'vue'
-import { login } from '@/apis/user'
+import { useUserStore } from '@/stores/user'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
+const userStore = useUserStore()
 
 const form = ref({
   account: '',
@@ -34,7 +35,7 @@ const onLogin = async () => {
   formRef.value.validate(async (valid) => {
     // console.log(valid)
     if (valid) {
-      await login(form.value)
+      await userStore.getUserInfo(form.value)
       ElMessage.success('登录成功')
       router.replace('/')
     }
