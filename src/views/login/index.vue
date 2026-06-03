@@ -9,8 +9,8 @@ const router = useRouter()
 const userStore = useUserStore()
 
 const form = ref({
-  account: '',
-  password: '',
+  account: '12056258282',
+  password: 'hm#qd@23!',
   agree: false,
 })
 
@@ -76,7 +76,7 @@ const onLogin = async () => {
                 <el-input v-model="form.account" />
               </el-form-item>
               <el-form-item label="密码" prop="password">
-                <el-input v-model="form.password" autocomplete="true" />
+                <el-input v-model="form.password" />
               </el-form-item>
               <el-form-item label-width="22px" prop="agree">
                 <el-checkbox size="large" v-model="form.agree">
