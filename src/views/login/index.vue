@@ -1,9 +1,16 @@
 <script setup>
 import { ref } from 'vue'
+import { login } from '@/apis/user'
+import { ElMessage } from 'element-plus'
+import 'element-plus/theme-chalk/el-message.css'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const form = ref({
   account: '',
   password: '',
+  agree: false,
 })
 
 const rules = {
@@ -12,6 +19,26 @@ const rules = {
     { required: true, message: '密码不能为空', trigger: 'blur' },
     { pattern: /^\S{6,12}$/, message: '密码长度为6-12位', trigger: 'blur' },
   ],
+  agree: {
+    validator: (rule, value, callback) => {
+      if (!value) {
+        callback(new Error('请同意隐私条款和服务条款'))
+      } else {
+        callback()
+      }
+    },
+  },
+}
+const formRef = ref(null)
+const onLogin = async () => {
+  formRef.value.validate(async (valid) => {
+    // console.log(valid)
+    if (valid) {
+      await login(form.value)
+      ElMessage.success('登录成功')
+      router.replace('/')
+    }
+  })
 }
 </script>
 
@@ -38,6 +65,7 @@ const rules = {
           <div class="form">
             <el-form
               label-position="right"
+              ref="formRef"
               :rules="rules"
               :model="form"
               label-width="60px"
@@ -49,10 +77,12 @@ const rules = {
               <el-form-item label="密码" prop="password">
                 <el-input v-model="form.password" />
               </el-form-item>
-              <el-form-item label-width="22px">
-                <el-checkbox size="large"> 我已同意隐私条款和服务条款 </el-checkbox>
+              <el-form-item label-width="22px" prop="agree">
+                <el-checkbox size="large" v-model="form.agree">
+                  我已同意隐私条款和服务条款
+                </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn" @click="onLogin">点击登录</el-button>
             </el-form>
           </div>
         </div>
