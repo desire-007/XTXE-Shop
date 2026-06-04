@@ -11,9 +11,10 @@ const router = createRouter({
         { path: '', component: () => import('@/views/home/index.vue') },
         { path: '/category/:id?', component: () => import('@/views/category/index.vue') },
         { path: '/category/sub/:id?', component: () => import('@/views/subCategory/index.vue') },
+        { path: '/detail/:id?', component: () => import('@/views/detail/index.vue') },
+        { path: '/cartList', component: () => import('@/views/cartList/index.vue') },
       ],
     },
-    { path: '/detail/:id?', component: () => import('@/views/detail/index.vue') },
   ],
   scrollBehavior: () => ({ top: 0, behavior: 'smooth' }),
   // 其他路由...
