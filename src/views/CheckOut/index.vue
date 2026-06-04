@@ -1,10 +1,18 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { getCheckoutInfo } from '@/apis/checkout'
+import { getCheckoutInfo, insertAddress } from '@/apis/checkout'
+import { submitOrder } from '@/apis/pay'
+import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
+import { useCartStore } from '@/stores/CartStore'
+
+const cartStore = useCartStore()
+
+const router = useRouter()
 
 const checkInfo = ref({}) // 订单对象
 const curAddress = ref({}) // 地址对象
-
+const toggleFlag = ref(false) // 弹窗显示
 const getCheckoutMsg = async () => {
   const res = await getCheckoutInfo()
   checkInfo.value = res.result
@@ -14,6 +22,68 @@ const getCheckoutMsg = async () => {
 onMounted(() => {
   getCheckoutMsg()
 })
+
+const activeAddress = ref({})
+const switchAddress = (item) => {
+  activeAddress.value = item
+  // console.log(item)
+}
+const confirmAddress = () => {
+  curAddress.value = activeAddress.value
+  toggleFlag.value = false
+  activeAddress.value = {}
+}
+
+const addFlag = ref(false) // 弹窗显示
+const form = ref({
+  receiver: '', //收货人姓名
+  contact: '', //联系方式
+  provinceCode: '', //省份
+  cityCode: '', //城市
+  countyCode: '', //区县
+  address: '', //详细地址
+  postalCode: '', //邮政编码
+  addressTags: '家里', //地址标签
+  isDefault: 1, //是否默认地址
+  fullLocation: '', //完整地址
+})
+const addAddress = async () => {
+  const res = await insertAddress(form.value)
+  if (res.code === 200) {
+    ElMessage({
+      message: '添加成功',
+      type: 'success',
+    })
+    addFlag.value = false
+    getCheckoutMsg()
+  }
+}
+
+// 提交订单
+const createOrder = async () => {
+  // console.log(curAddress.value.id, checkInfo.value.goods)
+  const res = await submitOrder({
+    deliveryTimeType: 1,
+    payType: 1,
+    payChannel: 1,
+    buyerMessage: '',
+    goods: checkInfo.value.goods.map((item) => {
+      return {
+        skuId: item.skuId,
+        count: item.count,
+      }
+    }),
+    addressId: curAddress.value.id,
+  })
+  const orderId = res.result.id
+  router.push({
+    path: '/pay',
+    query: {
+      id: orderId,
+    },
+  })
+  cartStore.updateCart()
+}
 </script>
 
 <template>
@@ -112,13 +182,116 @@ onMounted(() => {
         </div>
         <!-- 提交订单 -->
         <div class="submit">
-          <el-button type="primary" size="large">提交订单</el-button>
+          <el-button type="primary" size="large" @click="createOrder">提交订单</el-button>
         </div>
       </div>
     </div>
   </div>
   <!-- 切换地址 -->
+  <el-dialog title="切换收货地址" width="30%" center v-model="toggleFlag">
+    <div class="addressWrapper">
+      <div
+        class="text item"
+        @click="switchAddress(item)"
+        v-for="item in checkInfo.userAddresses"
+        :key="item.id"
+        :class="{ active: item.id === activeAddress.id }"
+      >
+        <ul>
+          <li>
+            <span>收<i />货<i />人：</span>{{ item.receiver }}
+          </li>
+          <li><span>联系方式：</span>{{ item.contact }}</li>
+          <li><span>收货地址：</span>{{ item.fullLocation + item.address }}</li>
+        </ul>
+      </div>
+    </div>
+    <template #footer>
+      <span class="dialog-footer">
+        <el-button @click="toggleFlag = false">取消</el-button>
+        <el-button type="primary" @click="confirmAddress">确定</el-button>
+      </span>
+    </template>
+  </el-dialog>
   <!-- 添加地址 -->
+  <el-dialog title="添加地址" width="500" v-model="addFlag">
+    <el-form :model="form">
+      <el-form-item label="收货人姓名:" label-width="90px">
+        <el-input v-model="form.receiver" placeholder="请输入收货人姓名" style="width: 70%" />
+      </el-form-item>
+      <el-form-item label="联系方式:" label-width="90px">
+        <el-input v-model="form.contact" placeholder="请输入联系方式" style="width: 70%" />
+      </el-form-item>
+      <el-form-item label="省份:" label-width="90px" style="width: 70%">
+        <el-select v-model="form.provinceCode" placeholder="请选择省份">
+          <el-option label="福建省" value="350000" />
+        </el-select>
+      </el-form-item>
+      <el-form-item label="城市:" label-width="90px" style="width: 70%">
+        <el-select v-model="form.cityCode" placeholder="请选择城市">
+          <el-option label="福州市" value="350100" />
+          <el-option label="厦门市" value="350200" />
+        </el-select>
+      </el-form-item>
+      <!--区县修改后-->
+      <el-form-item label="区县:" label-width="90px" style="width: 70%">
+        <el-select
+          v-show="form.cityCode === '350100'"
+          v-model="form.countyCode"
+          placeholder="请选择区县"
+        >
+          <!--福州el-option不变-->
+          <el-option label="鼓楼区" value="350102" />
+          <el-option label="台江区" value="350103" />
+          <el-option label="仓山区" value="350104" />
+          <el-option label="马尾区" value="350105" />
+          <el-option label="晋安区" value="350111" />
+        </el-select>
+
+        <el-select
+          v-show="form.cityCode === '350200'"
+          v-model="form.countyCode"
+          placeholder="请选择区县"
+        >
+          <!--厦门el-option不变-->
+          <el-option label="思明区" value="350203" />
+          <el-option label="海沧区" value="350205" />
+          <el-option label="湖里区" value="350206" />
+          <el-option label="集美区" value="350211" />
+        </el-select>
+
+        <el-select
+          v-show="form.cityCode === ''"
+          v-model="form.countyCode"
+          placeholder="请先选择城市"
+          disabled
+        >
+        </el-select>
+      </el-form-item>
+      <el-form-item label="详细地址:" label-width="90px">
+        <el-input v-model="form.address" placeholder="请输入详细地址" style="width: 70%" />
+      </el-form-item>
+      <el-form-item label="邮政编码:" label-width="90px">
+        <el-input v-model="form.postalCode" placeholder="请输入邮政编码" style="width: 70%" />
+      </el-form-item>
+      <el-form-item label="地址标签:" label-width="90px">
+        <el-input v-model="form.addressTags" placeholder="请输入地址标签" style="width: 70%" />
+      </el-form-item>
+      <el-form-item label="是否默认地址:" label-width="100px">
+        <el-radio-group v-model="form.isDefault">
+          <el-radio value="1">是</el-radio>
+          <el-radio value="0">否</el-radio>
+        </el-radio-group>
+      </el-form-item>
+      <el-form-item label="完整地址:" label-width="100px">
+        <el-input v-model="form.fullLocation" placeholder="请输入完整地址" style="width: 70%" />
+      </el-form-item>
+      <el-form-item>
+        <el-button type="primary" @click="addAddress">添加地址</el-button>
+        <el-button @click="addFlag = false">取消</el-button>
+      </el-form-item>
+    </el-form>
+  </el-dialog>
 </template>
 
 <style scoped lang="scss">
