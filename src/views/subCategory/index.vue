@@ -2,7 +2,7 @@
 import { getSubCategory, getGoods } from '@/apis/category'
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import GoodsItem from '@/views/home/components/goodsItem.vue'
+import GoodsItem from '@/views/Home/components/GoodsItem.vue'
 
 // 获取子分类数据
 const subCategoryNav = ref({})

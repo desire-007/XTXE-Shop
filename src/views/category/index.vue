@@ -1,7 +1,7 @@
 <script setup>
-import GoodsItem from '@/views/home/components/goodsItem.vue'
-import { useCategory } from '@/views/category/composables/useCategory'
-import { useBanner } from '@/views/category/composables/useBanner'
+import GoodsItem from '@/views/Home/components/GoodsItem.vue'
+import { useCategory } from '@/views/Category/composables/useCategory'
+import { useBanner } from '@/views/Category/composables/useBanner'
 
 // 获取分类数据
 const { categoryList } = useCategory()

@@ -1,10 +1,10 @@
 <script setup>
-import LayoutHeader from './components/layoutHeader.vue'
-import LayoutNav from './components/layoutNav.vue'
-import LayoutFooter from './components/layoutFooter.vue'
-import LayoutFixed from './components/layoutFixed.vue'
+import LayoutHeader from './components/LayoutHeader.vue'
+import LayoutNav from './components/LayoutNav.vue'
+import LayoutFooter from './components/LayoutFooter.vue'
+import LayoutFixed from './components/LayoutFixed.vue'
 import { onMounted } from 'vue'
-import { useCategoryStore } from '@/stores/category'
+import { useCategoryStore } from '@/stores/CategoryStore.js'
 const categoryStore = useCategoryStore()
 
 onMounted(() => {

@@ -2,8 +2,8 @@
 import { getDetail } from '@/apis/detail'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import detailHot from './components/detailHot.vue'
-import { useCartStore } from '@/stores/cart'
+import DetailHot from '@/views/Detail/components/DetailHot.vue'
+import { useCartStore } from '@/stores/CartStore.js'
 const cartStore = useCartStore()
 
 const detailList = ref({})
@@ -143,8 +143,8 @@ const addCart = () => {
             </div>
             <!-- 24热榜+专题推荐 -->
             <div class="goods-aside">
-              <detailHot :hotType="1" />
-              <detailHot :hotType="2" />
+              <DetailHot :hotType="1" />
+              <DetailHot :hotType="2" />
             </div>
           </div>
         </div>

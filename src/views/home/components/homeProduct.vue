@@ -2,7 +2,7 @@
 import homePanel from './homePanel.vue'
 import { getBrand } from '@/apis/home'
 import { ref, onMounted } from 'vue'
-import goodsItem from './goodsItem.vue'
+import goodsItem from './GoodsItem.vue'
 
 const goodsList = ref([])
 const getGoodsList = async () => {

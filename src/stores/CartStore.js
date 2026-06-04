@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
-import { useUserStore } from './user'
+import { useUserStore } from './UserStore'
 import { insertCart, getCartList, deleteCart } from '@/apis/cart'
 
 export const useCartStore = defineStore(
