@@ -1,5 +1,5 @@
 <script setup>
-import homePanel from './HomePanel.vue'
+import homePanel from './homePanel.vue'
 import { getNew } from '@/apis/home'
 import { ref, onMounted } from 'vue'
 

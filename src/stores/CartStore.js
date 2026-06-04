@@ -8,11 +8,14 @@ export const useCartStore = defineStore(
   () => {
     const cartList = ref([])
     const userStore = useUserStore()
+    // 更新购物车商品
     const updateCart = async () => {
       const res = await getCartList()
       cartList.value = res.result
     }
+    // 登录状态
     const Login = computed(() => userStore.userInfo.token)
+    // 添加购物车商品
     const addCart = async (cart) => {
       if (Login.value) {
         await insertCart(cart.skuId, cart.count)
@@ -26,6 +29,7 @@ export const useCartStore = defineStore(
         }
       }
     }
+    // 删除购物车商品
     const delCart = async (id) => {
       if (Login.value) {
         await deleteCart([id])
@@ -34,6 +38,10 @@ export const useCartStore = defineStore(
         const index = cartList.value.findIndex((item) => item.skuId === id)
         cartList.value.splice(index, 1)
       }
+    }
+    // 清楚购物车所有商品
+    const clearCart = () => {
+      cartList.value = []
     }
     // 计算所有商品的总数量和总金额
     const allCount = computed(() => {
@@ -63,6 +71,8 @@ export const useCartStore = defineStore(
       cartList,
       addCart,
       delCart,
+      clearCart,
+      updateCart,
       selCount,
       selPrice,
       allCount,

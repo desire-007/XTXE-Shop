@@ -4,9 +4,11 @@ import { useUserStore } from '@/stores/UserStore'
 import { ElMessage } from 'element-plus'
 import 'element-plus/theme-chalk/el-message.css'
 import { useRouter } from 'vue-router'
+// import { useCartStore } from '@/stores/CartStore'
 
 const router = useRouter()
 const userStore = useUserStore()
+// const cartStore = useCartStore()
 
 const form = ref({
   account: '12056258282',
@@ -37,6 +39,7 @@ const onLogin = async () => {
     if (valid) {
       await userStore.getUserInfo(form.value)
       ElMessage.success('登录成功')
+      // cartStore.updateCart()
       router.replace('/')
     }
   })

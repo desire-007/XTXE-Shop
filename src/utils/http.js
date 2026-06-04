@@ -2,7 +2,6 @@ import axios from 'axios'
 import 'element-plus/theme-chalk/el-message.css'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/UserStore'
-import router from '@/router'
 
 const http = axios.create({
   baseURL: 'https://pcapi-xiaotuxian-front-devtest.itheima.net',
@@ -38,7 +37,7 @@ http.interceptors.response.use(
     if (error.response.status === 401) {
       const userStore = useUserStore()
       userStore.clearUserInfo()
-      router.push('/login')
+      // router.push('/login')
     }
     return Promise.reject(error)
   },

@@ -1,7 +1,13 @@
 <script setup>
 import { useCategoryStore } from '@/stores/CategoryStore.js'
 import HeaderCart from './HeaderCart.vue'
+import { onMounted } from 'vue'
+import { useCartStore } from '@/stores/CartStore.js'
+const cartStore = useCartStore()
 
+onMounted(() => {
+  cartStore.updateCart()
+})
 const categoryStore = useCategoryStore()
 </script>
 
