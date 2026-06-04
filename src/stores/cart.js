@@ -1,16 +1,26 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { useUserStore } from './user'
+import { insertCart, getCartList } from '@/apis/cart'
 
 export const useCartStore = defineStore(
   'cart',
   () => {
     const cartList = ref([])
-    const addCart = (cart) => {
-      const item = cartList.value.find((item) => item.skuId === cart.skuId)
-      if (item) {
-        item.count += cart.count
+    const userStore = useUserStore()
+    const Login = computed(() => userStore.userInfo.token)
+    const addCart = async (cart) => {
+      if (Login.value) {
+        await insertCart(cart.skuId, cart.count)
+        const res = await getCartList()
+        cartList.value = res.result
       } else {
-        cartList.value.push(cart)
+        const item = cartList.value.find((item) => item.skuId === cart.skuId)
+        if (item) {
+          item.count += cart.count
+        } else {
+          cartList.value.push(cart)
+        }
       }
     }
     const delCart = (id) => {
@@ -24,7 +34,15 @@ export const useCartStore = defineStore(
     const allPrice = computed(() => {
       return cartList.value.reduce((pre, cur) => pre + cur.count * cur.price, 0)
     })
-
+    // 计算选中的商品
+    const selcart = computed(() => cartList.value.filter((item) => item.selected))
+    // 计算所有商品的总数量和总金额
+    const selCount = computed(() => {
+      return selcart.value.reduce((pre, cur) => pre + cur.count, 0)
+    })
+    const selPrice = computed(() => {
+      return selcart.value.reduce((pre, cur) => pre + cur.count * cur.price, 0)
+    })
     // 绑定所有商品的选中状态
     const singleCheck = (i, selected) => {
       cartList.value.find((item) => item.skuId === i.skuId).selected = selected
@@ -37,11 +55,14 @@ export const useCartStore = defineStore(
       cartList,
       addCart,
       delCart,
+      selCount,
+      selPrice,
       allCount,
       allPrice,
       singleCheck,
       isAll,
       allCheck,
+      selcart,
     }
   },
   {
