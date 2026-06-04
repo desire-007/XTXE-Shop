@@ -15,6 +15,7 @@ const router = createRouter({
         { path: '/cartList', component: () => import('@/views/CartList/index.vue') },
         { path: '/checkout', component: () => import('@/views/CheckOut/index.vue') },
         { path: '/pay', component: () => import('@/views/Pay/index.vue') },
+        { path: '/paycallback', component: () => import('@/views/Pay/PayBack.vue') },
       ],
     },
   ],
