@@ -1,19 +1,22 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { useUserStore } from './user'
-import { insertCart, getCartList } from '@/apis/cart'
+import { insertCart, getCartList, deleteCart } from '@/apis/cart'
 
 export const useCartStore = defineStore(
   'cart',
   () => {
     const cartList = ref([])
     const userStore = useUserStore()
+    const updateCart = async () => {
+      const res = await getCartList()
+      cartList.value = res.result
+    }
     const Login = computed(() => userStore.userInfo.token)
     const addCart = async (cart) => {
       if (Login.value) {
         await insertCart(cart.skuId, cart.count)
-        const res = await getCartList()
-        cartList.value = res.result
+        await updateCart()
       } else {
         const item = cartList.value.find((item) => item.skuId === cart.skuId)
         if (item) {
@@ -23,9 +26,14 @@ export const useCartStore = defineStore(
         }
       }
     }
-    const delCart = (id) => {
-      const index = cartList.value.findIndex((item) => item.skuId === id)
-      cartList.value.splice(index, 1)
+    const delCart = async (id) => {
+      if (Login.value) {
+        await deleteCart([id])
+        await updateCart()
+      } else {
+        const index = cartList.value.findIndex((item) => item.skuId === id)
+        cartList.value.splice(index, 1)
+      }
     }
     // 计算所有商品的总数量和总金额
     const allCount = computed(() => {
