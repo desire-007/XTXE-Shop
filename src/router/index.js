@@ -16,6 +16,18 @@ const router = createRouter({
         { path: '/checkout', component: () => import('@/views/CheckOut/index.vue') },
         { path: '/pay', component: () => import('@/views/Pay/index.vue') },
         { path: '/paycallback', component: () => import('@/views/Pay/PayBack.vue') },
+        {
+          path: '/member',
+          component: () => import('@/views/Member/index.vue'),
+          redirect: '/member/user',
+          children: [
+            { path: 'user', component: () => import('@/views/Member/components/UserInfo.vue') },
+            {
+              path: 'order',
+              component: () => import('@/views/Member/components/UserOrder.vue'),
+            },
+          ],
+        },
       ],
     },
   ],
