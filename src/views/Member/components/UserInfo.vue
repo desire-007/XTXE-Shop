@@ -1,5 +1,18 @@
 <script setup>
-const userStore = {}
+import { onMounted, ref } from 'vue'
+import { useUserStore } from '@/stores/UserStore'
+import { getLikeListApi } from '@/apis/user'
+import GoodsItem from '@/views/Home/components/GoodsItem.vue'
+const userStore = useUserStore()
+const likeList = ref([])
+const getUserInfoList = async () => {
+  const res = await getLikeListApi(4)
+  likeList.value = res.result
+}
+
+onMounted(() => {
+  getUserInfoList()
+})
 </script>
 
 <template>
@@ -32,7 +45,7 @@ const userStore = {}
         <h4 data-v-bcb266e0="">猜你喜欢</h4>
       </div>
       <div class="goods-list">
-        <!-- <GoodsItem v-for="good in likeList" :key="good.id" :good="good" /> -->
+        <GoodsItem v-for="good in likeList" :key="good.id" :goods="good" />
       </div>
     </div>
   </div>
