@@ -27,22 +27,37 @@ const getOrderList = async () => {
 onMounted(() => {
   getOrderList()
 })
-
+let timerState = null
 const changeOrderList = (type) => {
-  params.value.orderState = type
-  getOrderList()
+  if (timerState) clearTimeout(timerState)
+  timerState = setTimeout(() => {
+    params.value.orderState = type
+    getOrderList()
+  }, 1000)
   // console.log(type)
 }
 
 // 分页切换
-let timer = null
+let timerPage = null
 const changePage = (page) => {
-  if (timer) clearTimeout(timer)
+  if (timerPage) clearTimeout(timerPage)
   // 1秒内只能切换一次
-  timer = setTimeout(() => {
+  timerPage = setTimeout(() => {
     params.value.page = page
     getOrderList()
   }, 1000)
+}
+// 格式化支付状态
+const fomartPayState = (payState) => {
+  const stateMap = {
+    1: '待付款',
+    2: '待发货',
+    3: '待收货',
+    4: '待评价',
+    5: '已完成',
+    6: '已取消',
+  }
+  return stateMap[payState]
 }
 </script>
 
@@ -89,7 +104,7 @@ const changePage = (page) => {
                 </ul>
               </div>
               <div class="column state">
-                <p>{{ order.orderState }}</p>
+                <p>{{ fomartPayState(order.orderState) }}</p>
                 <p v-if="order.orderState === 3">
                   <a href="javascript:;" class="green">查看物流</a>
                 </p>
