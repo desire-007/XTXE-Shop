@@ -5,7 +5,7 @@ import { useUserStore } from '@/stores/UserStore'
 
 const http = axios.create({
   baseURL: 'https://pcapi-xiaotuxian-front-devtest.itheima.net',
-  timeout: 5000,
+  timeout: 30000,
 })
 
 // 请求拦截器

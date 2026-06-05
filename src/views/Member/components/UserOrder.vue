@@ -1,4 +1,6 @@
 <script setup>
+import { onMounted, ref } from 'vue'
+import { getOrderListApi } from '@/apis/user'
 // tab列表
 const tabTypes = [
   { name: 'all', label: '全部订单' },
@@ -10,7 +12,19 @@ const tabTypes = [
   { name: 'cancel', label: '已取消' },
 ]
 // 订单列表
-const orderList = []
+const params = ref({
+  orderState: 0,
+  page: 1,
+  pageSize: 2,
+})
+const orderList = ref([])
+const getOrderList = async () => {
+  const res = await getOrderListApi({ params })
+  orderList.value = res.result.items
+}
+onMounted(() => {
+  getOrderList()
+})
 </script>
 
 <template>
