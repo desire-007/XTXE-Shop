@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { getOrderListApi } from '@/apis/user'
+import { getUserOrder } from '@/apis/user'
 // tab列表
 const tabTypes = [
   { name: 'all', label: '全部订单' },
@@ -14,22 +14,41 @@ const tabTypes = [
 // 订单列表
 const params = ref({
   orderState: 0,
-  page: 1,
   pageSize: 2,
+  page: 1,
 })
+const total = ref(0)
 const orderList = ref([])
 const getOrderList = async () => {
-  const res = await getOrderListApi({ params })
+  const res = await getUserOrder(params.value)
   orderList.value = res.result.items
+  total.value = res.result.counts
 }
 onMounted(() => {
   getOrderList()
 })
+
+const changeOrderList = (type) => {
+  params.value.orderState = type
+  getOrderList()
+  // console.log(type)
+}
+
+// 分页切换
+let timer = null
+const changePage = (page) => {
+  if (timer) clearTimeout(timer)
+  // 1秒内只能切换一次
+  timer = setTimeout(() => {
+    params.value.page = page
+    getOrderList()
+  }, 1000)
+}
 </script>
 
 <template>
   <div class="order-container">
-    <el-tabs>
+    <el-tabs @tab-change="changeOrderList">
       <!-- tab切换 -->
       <el-tab-pane v-for="item in tabTypes" :key="item.name" :label="item.label" />
 
@@ -106,7 +125,13 @@ onMounted(() => {
           </div>
           <!-- 分页 -->
           <div class="pagination-container">
-            <el-pagination background layout="prev, pager, next" />
+            <el-pagination
+              :total="total"
+              :page-size="params.pageSize"
+              @current-change="changePage"
+              background
+              layout="prev, pager, next"
+            />
           </div>
         </div>
       </div>
